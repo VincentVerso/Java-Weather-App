@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="500.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+   <top>
+      <MenuBar BorderPane.alignment="CENTER">
+        <menus>
+          <Menu mnemonicParsing="false" text="File">
+            <items>
+              <MenuItem id="closeBtn" fx:id="closeBtn" mnemonicParsing="false" onAction="#close" text="Close" />
+            </items>
+          </Menu>
+          <Menu mnemonicParsing="false" text="Help">
+            <items>
+              <MenuItem mnemonicParsing="false" text="About" />
+            </items>
+          </Menu>
+        </menus>
+      </MenuBar>
+   </top>
+   <center>
+      <VBox alignment="BOTTOM_CENTER" prefHeight="200.0" prefWidth="100.0" BorderPane.alignment="BOTTOM_CENTER">
+         <children>
+            <HBox prefHeight="385.0" prefWidth="500.0">
+               <children>
+                  <VBox alignment="TOP_CENTER" prefHeight="348.0" prefWidth="319.0">
+                     <children>
+                        <HBox alignment="CENTER" prefHeight="25.0" prefWidth="209.0">
+                           <children>
+                              <Label text="Current Weather" textAlignment="CENTER">
+                                 <font>
+                                    <Font name="System Bold" size="12.0" />
+                                 </font>
+                              </Label>
+                           </children>
+                        </HBox>
+                        <VBox alignment="CENTER" prefHeight="350.0" prefWidth="199.0">
+                           <children>
+                              <ImageView id="weatherIcon" fx:id="weatherIcon" fitHeight="150.0" fitWidth="200.0" pickOnBounds="true">
+                                 <VBox.margin>
+                                    <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                                 </VBox.margin>
+                              </ImageView>
+                              <Label id="weatherDesc" fx:id="weatherDesc" alignment="CENTER" contentDisplay="CENTER" layoutX="68.0" layoutY="278.0" textAlignment="CENTER" />
+                              <Label id="locationLbl" fx:id="locationLbl" alignment="CENTER" contentDisplay="CENTER" layoutX="90.0" layoutY="236.0" text="Location: ">
+                                 <font>
+                                    <Font size="16.0" />
+                                 </font>
+                              </Label>
+                              <Label id="tempLbl" fx:id="tempLbl" alignment="CENTER" contentDisplay="CENTER" text="Temerature: ">
+                                 <font>
+                                    <Font size="16.0" />
+                                 </font>
+                              </Label>
+                              <Label id="humLbl" fx:id="humLbl" alignment="CENTER" contentDisplay="CENTER" layoutX="101.0" layoutY="257.0" text="Humidity: ">
+                                 <font>
+                                    <Font size="16.0" />
+                                 </font>
+                              </Label>
+                              <Label id="windLbl" fx:id="windLbl" alignment="CENTER" contentDisplay="CENTER" layoutX="101.0" layoutY="265.0" text="Wind Speed: ">
+                                 <font>
+                                    <Font size="16.0" />
+                                 </font>
+                              </Label>
+                           </children>
+                        </VBox>
+                     </children>
+                     <padding>
+                        <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                     </padding>
+                  </VBox>
+                  <VBox prefHeight="348.0" prefWidth="401.0">
+                     <children>
+                        <HBox alignment="CENTER" prefHeight="25.0" prefWidth="291.0">
+                           <children>
+                              <Label text="Weather History">
+                                 <font>
+                                    <Font name="System Bold" size="12.0" />
+                                 </font>
+                              </Label>
+                           </children>
+                        </HBox>
+                        <ListView id="historyListView" fx:id="historyListView" prefHeight="361.0" prefWidth="281.0" />
+                     </children>
+                     <opaqueInsets>
+                        <Insets />
+                     </opaqueInsets>
+                     <padding>
+                        <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                     </padding>
+                  </VBox>
+               </children>
+            </HBox>
+            <VBox alignment="CENTER" prefHeight="89.0" prefWidth="500.0">
+               <padding>
+                  <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+               </padding>
+               <children>
+                  <TextField id="locationField" fx:id="locationField" alignment="CENTER" prefHeight="27.0" prefWidth="449.0" promptText="Location">
+                     <padding>
+                        <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                     </padding>
+                     <VBox.margin>
+                        <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                     </VBox.margin>
+                  </TextField>
+                  <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
+                     <children>
+                        <CheckBox id="celciusCheckbox" fx:id="celciusCheckbox" alignment="CENTER" mnemonicParsing="false" onAction="#changeUnits" text="Celcius">
+                           <HBox.margin>
+                              <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                           </HBox.margin>
+                        </CheckBox>
+                        <Button id="getWeatherBtn" fx:id="getWeatherBtn" alignment="CENTER" mnemonicParsing="false" onAction="#getWeather" text="Get Weather">
+                           <padding>
+                              <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                           </padding>
+                           <HBox.margin>
+                              <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                           </HBox.margin>
+                        </Button>
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+         </children>
+      </VBox>
+   </center>
+</BorderPane>
